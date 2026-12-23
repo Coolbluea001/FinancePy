@@ -7,9 +7,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-from financepy.models.gauss_copula_onefactor import loss_dbn_recursion_gcd
+from financepy.models.gauss_copula_onefactor import gauss_loss_dbn_recursion_gcd
 from financepy.models.gauss_copula_onefactor import (
-    loss_dbn_hetero_adj_binomial,
+    gauss_loss_dbn_hetero_adj_binomial,
 )
 
 # ============================================================================
@@ -53,7 +53,7 @@ for beta in [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]:
 
     start = time.time()
 
-    dbn1 = loss_dbn_recursion_gcd(
+    dbn1 = gauss_loss_dbn_recursion_gcd(
         num_credits, default_probs, loss_units, beta_vector, num_steps
     )
 
@@ -64,7 +64,7 @@ for beta in [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]:
     )
 
     start = time.time()
-    dbn2 = loss_dbn_hetero_adj_binomial(
+    dbn2 = gauss_loss_dbn_hetero_adj_binomial(
         num_credits, default_probs, loss_ratio, beta_vector, num_steps
     )
     end = time.time()
@@ -96,7 +96,7 @@ beta_vector = np.random.randint(5, 6, size=num_credits) / 10.0
 loss_units = np.random.randint(1, 3, size=num_credits) / 1.0
 
 start = time.time()
-dbn1 = loss_dbn_recursion_gcd(
+dbn1 = gauss_loss_dbn_recursion_gcd(
     num_credits, default_probs, loss_units, beta_vector, num_steps
 )
 end = time.time()
@@ -104,7 +104,7 @@ end = time.time()
 print(beta, "ADJ_BIN", dbn1[0], dbn1[1], dbn1[2], dbn1[3], end - start)
 
 start = time.time()
-dbn2 = loss_dbn_hetero_adj_binomial(
+dbn2 = gauss_loss_dbn_hetero_adj_binomial(
     num_credits, default_probs, loss_ratio, beta_vector, num_steps
 )
 end = time.time()

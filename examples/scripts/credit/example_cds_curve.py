@@ -367,7 +367,7 @@ for tenor, spread in zip(
         freq_type=freq_type,
         accrual_dc_type=accrual_dc_type,
         calendar_type=cal_type,
-        business_day_type=bd_type,
+        bus_day_adjust_type=bd_type,
         date_gen_rule_type=dg_type,
     )
 

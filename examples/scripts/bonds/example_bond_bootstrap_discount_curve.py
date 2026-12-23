@@ -35,8 +35,8 @@ from financepy.utils.date import from_datetime
 from financepy.market.curves.bond_bootstrap_discount_curve import BondBootstrapDiscountCurve
 from financepy.market.curves.interpolator import InterpTypes
 
-from financepy.products.bonds.bond_market import BondMarkets
-from financepy.products.bonds.bond_market import get_bond_market_conventions
+from financepy.utils.bond_market import BondMarkets
+from financepy.utils.bond_market import get_bond_market_conventions
 from financepy.products.bonds.bond import Bond
 
 # ============================================================================

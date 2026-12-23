@@ -2,7 +2,6 @@
 
 # Allow this example to run directly from its category folder.
 
-from financepy.utils.currency import CurrencyTypes
 from financepy.utils.amount import Amount
 
 # ============================================================================
@@ -29,11 +28,11 @@ print("1. AMOUNT")
 print("=" * 78)
 
 print("LABEL", "AMOUNT")
-x = Amount(101000.232, CurrencyTypes.USD)
+x = Amount(101000.232, "USD")
 
 print("Amount", x)
 
-x = Amount(101000.232, CurrencyTypes.CAD)
+x = Amount(101000.232, "CAD")
 
 print("Amount", x)
 

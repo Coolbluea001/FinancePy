@@ -4,7 +4,7 @@ import numpy as np
 
 from financepy.utils.global_types import OptionTypes
 from financepy.models.merton_jump_diffusion import MertonJumpDiffusion
-from financepy.models.bs_european_analytic import value
+from financepy.models.bs_european_analytic import european_value
 
 # ============================================================================
 # FINANCEPY EXAMPLES - MertonJumpDiffusion
@@ -99,7 +99,7 @@ for option_type in [
         option_type,
     )
 
-    v_bs = value(
+    v_bs = european_value(
         s,
         t,
         k,
@@ -151,7 +151,7 @@ for option_type in [
         option_type,
     )
 
-    v_bs = value(
+    v_bs = european_value(
         s,
         t,
         k,

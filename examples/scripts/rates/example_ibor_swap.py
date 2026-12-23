@@ -358,7 +358,7 @@ swap = IborSwap(
     float_dc_type=DayCountTypes.ACT_360,
     notional=notional,
     calendar_type=swap_cal_type,
-    business_day_type=bd_type,
+    bus_day_adjust_type=bd_type,
     date_gen_rule_type=dg_type,
 )
 
