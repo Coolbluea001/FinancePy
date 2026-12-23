@@ -5,6 +5,7 @@
 
 
 import time
+from financepy.models.process_simulator import GBMNumericalSchemeTypes
 from financepy.models.process_simulator import VasicekNumericalSchemeTypes
 from financepy.models.process_simulator import CIRNumericalSchemeTypes
 from financepy.models.process_simulator import HestonNumericalSchemeTypes

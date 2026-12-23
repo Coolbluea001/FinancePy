@@ -9,6 +9,7 @@ from financepy.market.curves.ibor_single_curve import IborSingleCurve
 from financepy.utils.calendar import CalendarTypes
 from financepy.utils.day_count import DayCountTypes
 from financepy.products.fx.fx_forward import FXForward
+from financepy.products.fx.fx_forward import fx_forward_rate
 
 # ============================================================================
 # FINANCEPY EXAMPLES - FXForward
@@ -89,6 +90,8 @@ print("SPOT FX", "FX FWD", "VALUE_BS")
 
 fwd_value = fx_fwd.value(value_dt, spot_fx_rate, domestic_curve, foreign_curve)
 
-fwd_fx_rate = fx_fwd.forward(value_dt, spot_fx_rate, domestic_curve, foreign_curve)
+fwd_fx_rate = fx_forward_rate(
+    value_dt, expiry_dt, spot_fx_rate, currency_pair, domestic_curve, foreign_curve
+)
 
 print(spot_fx_rate, fwd_fx_rate, fwd_value)

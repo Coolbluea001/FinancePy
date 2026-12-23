@@ -37,6 +37,7 @@ import numpy as np
 
 from financepy.utils.date import Date
 from financepy.utils.math import corr_matrix_generator
+from financepy.utils.plot_style import set_plot_style
 
 from financepy.products.credit.cds_basket import CDSBasket
 from financepy.products.credit.cds_index_portfolio import CDSIndexPortfolio
@@ -281,10 +282,10 @@ print("\n" + LINE)
 print("5. GAUSSIAN COPULA")
 print(LINE)
 
-basket = CDSBasket(
-    value_dt,
-    basket_maturity,
-)
+baskets = {
+    ntd: CDSBasket(value_dt, basket_maturity, num_credits, ntd)
+    for ntd in range(1, num_credits + 1)
+}
 
 num_trials = 1000
 
@@ -325,33 +326,27 @@ for ntd in range(
 
         start = time.perf_counter()
 
-        gaussian_mc = basket.value_gaussian_mc(
+        gaussian_mc = baskets[ntd].value_gaussian_mc(
             value_dt,
-            ntd,
             issuer_curves,
             corr_matrix,
-            libor_curve,
             num_trials,
             seed,
         )
 
-        gaussian_homo = basket.value_1f_gaussian_homo(
+        gaussian_homo = baskets[ntd].value_1f_gaussian_homo(
             value_dt,
-            ntd,
             issuer_curves,
             beta_vector,
-            libor_curve,
         )
 
         elapsed = time.perf_counter() - start
 
-        # The original FinancePy example uses element 2 of the Monte Carlo
-        # result and element 3 of the homogeneous one-factor result as the
-        # corresponding basket spreads.
+        # Element 4 of both results is the fair basket spread.
 
-        mc_spread = gaussian_mc[2] * 10000.0
+        mc_spread = gaussian_mc[4] * 10000.0
 
-        homo_spread = gaussian_homo[3] * 10000.0
+        homo_spread = gaussian_homo[4] * 10000.0
 
         spread_difference = mc_spread - homo_spread
 
@@ -431,20 +426,18 @@ for beta in [
 
             start = time.perf_counter()
 
-            student_value = basket.value_student_t_mc(
+            student_value = baskets[ntd].value_student_t_mc(
                 value_dt,
-                ntd,
                 issuer_curves,
                 corr_matrix,
                 degrees_of_freedom,
-                libor_curve,
                 num_trials,
                 seed,
             )
 
             elapsed = time.perf_counter() - start
 
-            student_spread = student_value[2] * 10000.0
+            student_spread = student_value[4] * 10000.0
 
             student_results.append(
                 {
@@ -468,19 +461,17 @@ for beta in [
 
         start = time.perf_counter()
 
-        gaussian_value = basket.value_gaussian_mc(
+        gaussian_value = baskets[ntd].value_gaussian_mc(
             value_dt,
-            ntd,
             issuer_curves,
             corr_matrix,
-            libor_curve,
             num_trials,
             seed,
         )
 
         elapsed = time.perf_counter() - start
 
-        gaussian_spread = gaussian_value[2] * 10000.0
+        gaussian_spread = gaussian_value[4] * 10000.0
 
         student_results.append(
             {
@@ -537,20 +528,18 @@ for beta in [
 
         start = time.perf_counter()
 
-        student_value = basket.value_student_t_mc(
+        student_value = baskets[ntd].value_student_t_mc(
             value_dt,
-            ntd,
             issuer_curves,
             corr_matrix,
             degrees_of_freedom,
-            libor_curve,
             num_trials,
             seed,
         )
 
         elapsed = time.perf_counter() - start
 
-        student_spread = student_value[2] * 10000.0
+        student_spread = student_value[4] * 10000.0
 
         student_5_results.append(
             {

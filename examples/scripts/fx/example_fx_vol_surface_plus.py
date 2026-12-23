@@ -268,7 +268,7 @@ def test_fin_fx_mkt_vol_surface3(verbose):
             for k in strikes:
                 vol_smile = []
                 for dt in dates:
-                    vol = fx_market_plus.volatility_from_strike_dt(k, dt)
+                    vol = fx_market_plus.vol_from_strike_dt(k, dt)
                     vol_smile.append(vol * 100.0)
 
                     print(k, dt, vol * 100.0)

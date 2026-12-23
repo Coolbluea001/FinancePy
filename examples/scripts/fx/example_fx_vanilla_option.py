@@ -154,7 +154,6 @@ call_option = FXVanillaOption(
     OptionTypes.EUROPEAN_PUT,
     notional,
     "EUR",
-    2,
 )
 
 value = call_option.value(
@@ -239,7 +238,6 @@ call_option = FXVanillaOption(
     OptionTypes.EUROPEAN_CALL,
     notional,
     notional_currency,
-    2,
 )
 
 value = call_option.value(
