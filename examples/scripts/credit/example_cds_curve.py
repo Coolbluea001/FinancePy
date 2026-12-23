@@ -49,6 +49,7 @@ from financepy.utils.calendar import (
     CalendarTypes,
     DateGenRuleTypes,
 )
+from financepy.utils.plot_style import set_plot_style
 
 from helpers import build_ibor_curve
 
