@@ -20,7 +20,7 @@ from financepy.market.curves.flat_discount_curve import FlatDiscountCurve
 from financepy.market.curves.discount_curve import DiscountCurve
 from financepy.market.curves.interpolator import InterpTypes
 from financepy.utils.date import Date
-from financepy.utils.compounding import CompoundingTypes
+from financepy.utils.frequency import FrequencyTypes
 from financepy.utils.day_count import DayCountTypes
 
 # ============================================================================
@@ -122,7 +122,7 @@ for name, curve in zip(curve_names, curves_list):
             fwd_maturity_dt,
             tenor,
             accrual_dc_type,
-            CompoundingTypes.CONTINUOUS,
+            FrequencyTypes.CONTINUOUS,
         )
         mm_fwd = curve.fwd_rate(fwd_maturity_dt, tenor)
         swap_rate = curve.swap_rate(value_dt, fwd_maturity_dt)

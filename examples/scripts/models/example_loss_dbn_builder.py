@@ -94,6 +94,7 @@ default_prob = 0.10
 default_probs = np.random.randint(3, 4, size=num_credits) / 10.0
 beta_vector = np.random.randint(5, 6, size=num_credits) / 10.0
 loss_units = np.random.randint(1, 3, size=num_credits) / 1.0
+loss_ratio = loss_units / np.mean(loss_units)
 
 start = time.time()
 dbn1 = gauss_loss_dbn_recursion_gcd(

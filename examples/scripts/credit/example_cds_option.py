@@ -207,7 +207,6 @@ print(f"{'Protection Leg PV':<35}: " f"{prot_pv:14.8f}")
 prem_pv = cds_contract.premium_leg_pv(
     value_dt,
     issuer_curve,
-    cds_recovery,
 )
 
 print(f"{'Premium Leg PV':<35}: " f"{prem_pv:14.8f}")

@@ -1175,10 +1175,10 @@ print("39. JOINT SINGLE ENTRY AND DUPLICATES COLLAPSE")
 print("=" * 78)
 
 single = Calendar([CalendarTypes.UNITED_STATES])
-assert single.cal_type == CalendarTypes.UNITED_STATES
+assert single.calendar_type == CalendarTypes.UNITED_STATES
 
 duplicate = Calendar([CalendarTypes.UNITED_STATES, CalendarTypes.UNITED_STATES])
-assert duplicate.cal_type == CalendarTypes.UNITED_STATES
+assert duplicate.calendar_type == CalendarTypes.UNITED_STATES
 
 # ============================================================================
 # 40. JOINT STR AND REPR

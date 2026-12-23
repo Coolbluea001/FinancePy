@@ -137,7 +137,6 @@ protection_pv = cds_index_contract.prot_leg_pv(
 premium_pv = cds_index_contract.premium_leg_pv(
     value_dt,
     issuer_curve,
-    cds_recovery,
 )
 
 dirty_rpv01, clean_rpv01 = cds_index_contract.rpv01(
